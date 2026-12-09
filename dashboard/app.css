@@ -1,0 +1,168 @@
+/* Launch Radar: a dark sweep-room theme. Ink background, phosphor-green
+   primary, amber for the watchlist. Numbers are tabular monospace so columns
+   of money line up. */
+
+:root {
+  --ink: #0a0e13;
+  --panel: #10161f;
+  --panel-2: #151d29;
+  --line: #22304a;
+  --text: #d9e4f2;
+  --muted: #8496b0;
+  --green: #3ddc84;
+  --green-dim: #1d5c3a;
+  --amber: #f2b13c;
+  --red: #e5604f;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ------------------------------------------------ header */
+
+.masthead { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 18px; }
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin: 0 0 6px;
+}
+h1 { font-size: 34px; line-height: 1.1; margin: 0 0 8px; font-weight: 800; letter-spacing: -0.01em; }
+.lede { color: var(--muted); max-width: 72ch; margin: 0; }
+.lede strong { color: var(--text); font-weight: 600; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px 9px;
+  min-width: 128px;
+}
+.stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); }
+.stat .v { font-family: var(--mono); font-size: 20px; color: var(--text); }
+.stat .v em { font-style: normal; color: var(--green); }
+
+.model-note {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--green-dim);
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: 0 0 20px;
+}
+.model-note strong { color: var(--text); }
+.model-note code { font-family: var(--mono); color: var(--green); font-size: 12.5px; }
+
+/* ------------------------------------------------ controls */
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  margin-bottom: 14px;
+}
+.controls input[type="search"], .controls select {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+}
+.controls input[type="search"] { min-width: 220px; flex: 1 1 220px; }
+.controls label.toggle {
+  display: inline-flex; gap: 7px; align-items: center;
+  color: var(--muted); font-size: 14px; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px;
+  background: var(--panel);
+}
+.controls label.toggle input { accent-color: var(--amber); }
+.count-line { color: var(--muted); font-size: 13px; font-family: var(--mono); margin-left: auto; }
+
+/* ------------------------------------------------ table */
+
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+thead th {
+  font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--muted); text-align: right; padding: 11px 12px;
+  border-bottom: 1px solid var(--line); background: var(--panel-2);
+  white-space: nowrap;
+}
+thead th.l, tbody td.l { text-align: left; }
+thead th button {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  text-transform: inherit; letter-spacing: inherit; padding: 0;
+}
+thead th button:hover { color: var(--text); }
+tbody td { padding: 10px 12px; border-bottom: 1px solid #182236; text-align: right; vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td { background: #131c2a; }
+td.rank { font-family: var(--mono); color: var(--muted); }
+td.name { font-weight: 600; }
+td.name .slug { display: block; font-weight: 400; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+td.num { font-family: var(--mono); font-size: 14px; }
+td.implied { font-family: var(--mono); color: var(--green); font-weight: 700; }
+td .up { color: var(--green); }
+td .down { color: var(--red); }
+.badge {
+  display: inline-block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+  color: #131313; background: var(--amber); border-radius: 4px; padding: 2px 6px;
+  margin-left: 8px; vertical-align: 2px; font-weight: 700;
+}
+.cat { color: var(--muted); font-size: 13.5px; }
+.chains { color: var(--muted); font-size: 13px; }
+
+.empty { padding: 34px; text-align: center; color: var(--muted); }
+
+/* ------------------------------------------------ detail */
+
+.back { display: inline-block; margin-bottom: 14px; font-family: var(--mono); font-size: 13px; }
+.detail-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+.detail-head h2 { font-size: 28px; margin: 0; }
+.detail-head .rankline { font-family: var(--mono); color: var(--muted); }
+.detail-sub { color: var(--muted); margin: 0 0 18px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 22px; }
+.grid .stat .v small { font-size: 12px; color: var(--muted); }
+
+h3.section { font-size: 13px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: 24px 0 10px; }
+
+table.breakdown { max-width: 640px; }
+table.breakdown td { text-align: left; cursor: default; }
+table.breakdown td.num { text-align: right; }
+table.breakdown tr:hover td { background: transparent; }
+table.breakdown tr.total td { border-top: 1px solid var(--line); font-weight: 700; }
+table.breakdown tr.total td.num { color: var(--green); }
+
+ol.plan { margin: 0; padding-left: 22px; max-width: 78ch; }
+ol.plan li { margin-bottom: 12px; }
+ol.plan li::marker { color: var(--green); font-family: var(--mono); }
+
+footer { margin-top: 34px; border-top: 1px solid var(--line); padding-top: 14px; color: var(--muted); font-size: 13px; }
+footer .mono { font-family: var(--mono); }
+
+@media (max-width: 720px) {
+  h1 { font-size: 26px; }
+  td.hideS, th.hideS { display: none; }
+  main { padding: 18px 12px 40px; }
+}
